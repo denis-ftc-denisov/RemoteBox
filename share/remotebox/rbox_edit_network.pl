@@ -331,12 +331,16 @@ sub net_gui_generic {
     my @props = INetworkAdapter_getProperties($INetworkAdapter, 0); #It Returns a single array. First half is keys, second is values
     my $proptext;
 
-    # Messy thanks to the way INetworkAdapter_getProperties works
-    if (scalar(@props) > 0) {
-        my $propnum = scalar(@props);
-        my @props_vals = splice(@props, int($propnum / 2), $propnum); #grab the last half of array.
-        my @props_keys = splice(@props, 0, int($propnum / 2)); #grab the first half of array.
-        foreach (0 .. scalar(@props_keys) - 1) { $proptext .= "$props_keys[$_]" . '=' . "$props_vals[$_]\n"; }
+    # Property keys and values are returned in separate halfs of the same array,
+    # so this is somewhat messy
+    if (@props > 0) {
+        my $half = @props / 2;
+        my @props_keys = @props[0 .. $half - 1];
+        my @props_vals = @props[$half .. $#props];
+
+        foreach (0 .. scalar(@props_keys) - 1) {
+            $proptext .= "$props_keys[$_]" . '=' . "$props_vals[$_]\n";
+        }
     }
 
     $gui{d}{Edit}{tbNetworkGenericprop}->set_text($proptext) if ($proptext);
