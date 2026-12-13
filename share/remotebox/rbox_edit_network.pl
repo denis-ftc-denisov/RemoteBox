@@ -167,9 +167,9 @@ sub net_name {
     my $netname = getsel_combo($gui{d}{Edit}{cboxNetworkName}, 0);
 
     if ($netname) { # If there's no netname then we cannot attach (eg there may be not HON or NATNets defined)
-        if ($AttachType eq 'Bridged') { INetworkAdapter_setBridgedInterface($INetworkAdapter, $netname) if defined($netname); }
-        elsif ($AttachType eq 'NATNetwork') { INetworkAdapter_setNATNetwork($INetworkAdapter, $netname) if defined($netname); }
-        elsif ($AttachType eq 'HostOnly') { INetworkAdapter_setHostOnlyInterface($INetworkAdapter, $netname) if defined($netname); }
+        if ($AttachType eq 'Bridged') { INetworkAdapter_setBridgedInterface($INetworkAdapter, $netname); }
+        elsif ($AttachType eq 'NATNetwork') { INetworkAdapter_setNATNetwork($INetworkAdapter, $netname); }
+        elsif ($AttachType eq 'HostOnly') { INetworkAdapter_setHostOnlyInterface($INetworkAdapter, $netname); }
     }
 }
 
