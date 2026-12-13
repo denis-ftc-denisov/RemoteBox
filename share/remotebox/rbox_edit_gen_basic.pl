@@ -61,7 +61,7 @@ sub gen_basic_os_family {
                   } @{ $$osfam{$fam}{verids} }) {
         my $iter = $gui{d}{Edit}{lstoreGenVersion}->append();
         $gui{d}{Edit}{lstoreGenVersion}->set($iter, [0, 1, 2], [$$osver{$_}{description}, $_, $$osver{$_}{icon}]);
-        $combover->set_active_iter($iter) if ($_ eq 'Windows10_64' | $_ eq 'Fedora_64' | $_ eq 'Solaris11_64'| $_ eq 'FreeBSD_64' | $_ eq 'DOS');
+        $combover->set_active_iter($iter) if ($_ eq 'Windows10_64' or $_ eq 'Fedora_64' or $_ eq 'Solaris11_64' or $_ eq 'FreeBSD_64' or $_ eq 'DOS');
     }
 
     $combover->set_active(0) if ($combover->get_active() == -1);
