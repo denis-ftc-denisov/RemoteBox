@@ -11,8 +11,7 @@ sub init_edit_gen_description {
 
 # Sets the guest's description
 sub gen_description {
-    my $iter_s = $gui{d}{Edit}{tbGenDescription}->get_start_iter();
-    my $iter_e = $gui{d}{Edit}{tbGenDescription}->get_end_iter();
+    my ($iter_s, $iter_e) = $gui{d}{Edit}{tbGenDescription}->get_bounds();
     IMachine_setDescription($vmc{IMachine}, $gui{d}{Edit}{tbGenDescription}->get_text($iter_s, $iter_e, 0));
     return 0;
 }

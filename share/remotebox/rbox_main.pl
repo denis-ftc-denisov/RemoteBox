@@ -386,9 +386,9 @@ sub show_dialog_exportappl {
                 IVirtualSystemDescription_addDescription($IVirtualSystemDescription, 'Vendor', $gui{d}{ExportAppl}{entryVendor}->get_text(), '');
                 IVirtualSystemDescription_addDescription($IVirtualSystemDescription, 'VendorUrl', $gui{d}{ExportAppl}{entryVendorURL}->get_text(), '');
                 IVirtualSystemDescription_addDescription($IVirtualSystemDescription, 'Version', $gui{d}{ExportAppl}{entryVersion}->get_text(), '');
-                my ($iter_s, $iter_e) = ($gui{d}{ExportAppl}{tbDescription}->get_start_iter(), $gui{d}{ExportAppl}{tbDescription}->get_end_iter());
+                my ($iter_s, $iter_e) = $gui{d}{ExportAppl}{tbDescription}->get_bounds();
                 IVirtualSystemDescription_addDescription($IVirtualSystemDescription, 'Description', $gui{d}{ExportAppl}{tbDescription}->get_text($iter_s, $iter_e, 0), '');
-                ($iter_s, $iter_e) = ($gui{d}{ExportAppl}{tbLicense}->get_start_iter(), $gui{d}{ExportAppl}{tbLicense}->get_end_iter());
+                ($iter_s, $iter_e) = $gui{d}{ExportAppl}{tbLicense}->get_bounds();
                 IVirtualSystemDescription_addDescription($IVirtualSystemDescription, 'License', $gui{d}{ExportAppl}{tbLicense}->get_text($iter_s, $iter_e, 0), '');
                 # The export options array is not at the end of the function so we have to make it a fixed size. In this case 3 elements.
                 # We also cannot pass a null option, so choose something harmless and duplicate (CreateManifest). Messy but no way around it...
@@ -416,7 +416,7 @@ sub show_dialog_snap_details {
         $gui{d}{Snapshot}{dialog}->hide;
 
         if ($response eq 'ok') {
-            my ($iter_s, $iter_e) = ($gui{d}{Snapshot}{tbDescription}->get_start_iter(), $gui{d}{Snapshot}{tbDescription}->get_end_iter());
+            my ($iter_s, $iter_e) = $gui{d}{Snapshot}{tbDescription}->get_bounds();
             ISnapshot_setDescription($$snapref{ISnapshot}, $gui{d}{Snapshot}{tbDescription}->get_text($iter_s, $iter_e, 0));
             ISnapshot_setName($$snapref{ISnapshot}, $gui{d}{Snapshot}{Name}->get_text());
             fill_list_guest();
@@ -431,7 +431,7 @@ sub show_dialog_snapshot {
     $gui{d}{Snapshot}{dialog}->hide();
 
     if ($response eq 'ok') {
-        my ($iter_s, $iter_e) = ($gui{d}{Snapshot}{tbDescription}->get_start_iter(), $gui{d}{Snapshot}{tbDescription}->get_end_iter());
+        my ($iter_s, $iter_e) = $gui{d}{Snapshot}{tbDescription}->get_bounds();
         take_snapshot($gui{d}{Snapshot}{Name}->get_text(), $gui{d}{Snapshot}{tbDescription}->get_text($iter_s, $iter_e, 0));
     }
 }
