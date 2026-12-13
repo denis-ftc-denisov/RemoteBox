@@ -232,9 +232,9 @@ sub show_dialog_edit {
 
     sub edit_gen_tabchanged {
         my ($widget, $focus, $page) = @_;
+        return if $pagecache{gen}{$page};  # Return as page is already cached
 
-        if ($pagecache{gen}{$page}) { } # Do Nothing, Page is Cached
-        elsif ($page == 0) { init_edit_gen_basic(); }
+        if ($page == 0) { init_edit_gen_basic(); }
         elsif ($page == 1) { init_edit_gen_advanced(); }
         elsif ($page == 2) { init_edit_gen_description(); }
         elsif ($page == 3) { init_edit_gen_encryption(); }
@@ -243,9 +243,9 @@ sub show_dialog_edit {
 
     sub edit_sys_tabchanged {
         my ($widget, $focus, $page) = @_;
+        return if $pagecache{sys}{$page}; # 
 
-        if ($pagecache{sys}{$page}) { } # Do Nothing, Page is Cached
-        elsif ($page == 0) { init_edit_sys_mother(); }
+        if ($page == 0) { init_edit_sys_mother(); }
         elsif ($page == 1) { init_edit_sys_proc(); }
         elsif ($page == 2) { init_edit_sys_adv(); }
         elsif ($page == 3) { init_edit_sys_accel(); }
@@ -255,9 +255,9 @@ sub show_dialog_edit {
 
     sub edit_disp_tabchanged {
         my ($widget, $focus, $page) = @_;
+        return if $pagecache{disp}{$page}; 
 
-        if ($pagecache{disp}{$page}) { } # Do Nothing, Page is Cached
-        elsif ($page == 0) { init_edit_disp_screen(); }
+        if ($page == 0) { init_edit_disp_screen(); }
         elsif ($page == 1) { init_edit_disp_remote(); }
         elsif ($page == 2) { init_edit_disp_capture(); }
         $pagecache{disp}{$page} = 1;
@@ -265,9 +265,9 @@ sub show_dialog_edit {
 
     sub edit_io_tabchanged {
         my ($widget, $focus, $page) = @_;
-
-        if ($pagecache{io}{$page}) { } # Do Nothing, Page is Cached
-        elsif ($page == 0) { init_edit_io_serial(); }
+        return if $pagecache{io}{$page}; # Return as page is already cached
+        
+        if ($page == 0) { init_edit_io_serial(); }
         elsif ($page == 1) { init_edit_io_parallel(); }
         $pagecache{io}{$page} = 1;
     }
