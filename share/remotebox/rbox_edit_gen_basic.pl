@@ -57,7 +57,6 @@ sub gen_basic_os_family {
                     if    ($$osver{$a}{description} =~ m/Other/) { return 1; }
                     elsif ($$osver{$b}{description} =~ m/Other/) { return -1; }
                     else  { return lc($$osver{$a}{description}) cmp lc($$osver{$b}{description}) }
-
                   } @{ $$osfam{$fam}{verids} }) {
         my $iter = $gui{d}{Edit}{lstoreGenVersion}->append();
         $gui{d}{Edit}{lstoreGenVersion}->set($iter, [0, 1, 2], [$$osver{$_}{description}, $_, $$osver{$_}{icon}]);
