@@ -3063,7 +3063,7 @@ sub build_dialogEditNetwork {
     $signal{Edit_ecboxNetworkInternal_changed} = $gui{d}{Edit}{ecboxNetworkInternal}->signal_connect('changed' => \&net_name_internal, $gui{d}{Edit}{checkNetwork});
     $signal{Edit_ecboxNetworkGeneric_changed} = $gui{d}{Edit}{ecboxNetworkGeneric}->signal_connect('changed' => \&net_generic_driver, $gui{d}{Edit}{checkNetwork});
     $signal{Edit_cboxNetworkAdapter_changed} = $gui{d}{Edit}{cboxNetworkAdapter}->signal_connect('changed' => \&net_adapter_type, $gui{d}{Edit}{checkNetwork});
-    $gui{d}{Edit}{cboxNetworkPromisc}->signal_connect('changed' => \&net_promiscuous);
+    $signal{Edit_cboxNetworkPromisc_changed} = $gui{d}{Edit}{cboxNetworkPromisc}->signal_connect('changed' => \&net_promiscuous, $gui{d}{Edit}{checkNetwork});
     $gui{d}{Edit}{entryNetworkMAC}->signal_connect('activate' => \&net_mac);
     $gui{d}{Edit}{entryNetworkMAC}->signal_connect('focus-out-event' => \&net_mac);
     $gui{d}{Edit}{buttonNetworkMACgen}->signal_connect('pressed' => \&net_mac_regenerate);

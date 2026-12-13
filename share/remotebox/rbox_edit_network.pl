@@ -12,6 +12,7 @@ sub init_edit_network {
     $gui{d}{Edit}{cboxNetworkName}->signal_handler_block($signal{Edit_cboxNetworkName_changed});
     $gui{d}{Edit}{ecboxNetworkGeneric}->signal_handler_block($signal{Edit_ecboxNetworkGeneric_changed});
     $gui{d}{Edit}{ecboxNetworkInternal}->signal_handler_block($signal{Edit_ecboxNetworkInternal_changed});
+    $gui{d}{Edit}{cboxNetworkPromisc}->signal_handler_block($signal{Edit_cboxNetworkPromisc_changed});
     $gui{d}{Edit}{lstoreNetworkName}->clear();
     $gui{d}{Edit}{lstoreNetworkGeneric}->clear();
     $gui{d}{Edit}{lstoreNetworkInternal}->clear();
@@ -47,6 +48,7 @@ sub init_edit_network {
     $gui{d}{Edit}{cboxNetworkName}->signal_handler_unblock($signal{Edit_cboxNetworkName_changed});
     $gui{d}{Edit}{ecboxNetworkGeneric}->signal_handler_unblock($signal{Edit_ecboxNetworkGeneric_changed});
     $gui{d}{Edit}{ecboxNetworkInternal}->signal_handler_unblock($signal{Edit_ecboxNetworkInternal_changed});
+    $gui{d}{Edit}{cboxNetworkPromisc}->signal_handler_unblock($signal{Edit_cboxNetworkPromisc_changed});    
     set_pointer($gui{d}{Edit}{dialog});
 }
 
@@ -71,6 +73,7 @@ sub net_cable {
 
 # Sets whether the network adapter in the VM is allowed to enter promiscuous mode
 sub net_promiscuous {
+    my ($widget) = @_;
     my $INetworkAdapter = net_callout();
     INetworkAdapter_setPromiscModePolicy($INetworkAdapter, getsel_combo($gui{d}{Edit}{cboxNetworkPromisc}, 1));
 }
