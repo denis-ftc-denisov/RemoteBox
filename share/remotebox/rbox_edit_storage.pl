@@ -107,13 +107,12 @@ sub storage_sens_create_hd {
 sub storage_ctr_add {
     my ($widget, $bus) = @_;
     my $ctrname = $bus;
-    $ctrname =~ s/PCIe/NVMe/; # Must things the bus is the same as the controller name
+    $ctrname =~ s/PCIe/NVMe/;
     my @ctrs = IMachine_getStorageControllers($vmc{IMachine});
-    my $exists = 0;
 
-    foreach my $ctr (@ctrs) { $exists = 1 if (IStorageController_getBus($ctr) eq $bus) }
-
-    if ($exists) { show_err_msg('ctrallocated', 0); }
+    if (grep { IStorageController_getBus($_) eq $bus } @ctrs) {
+        show_err_msg('ctrallocated', 0);
+    }
     else {
         my $IStorageController = IMachine_addStorageController($vmc{IMachine}, $ctrname, $bus);
         IStorageController_setPortCount($IStorageController, IStorageController_getMinPortCount($IStorageController)); # Controllers have all ports on by default. Set to the minimum
