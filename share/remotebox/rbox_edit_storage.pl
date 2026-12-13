@@ -43,15 +43,12 @@ sub init_edit_storage {
     }
 
     if ($$vhost{dvd}) {
-        my $added;
-
         foreach my $pdvd (@{$$vhost{dvd}}) {
-            $added = 1;
             my $item = gui_new_menu_item_no_mnemonic('<Server Drive> ' . IMedium_getLocation($pdvd), 'cd_16px.png', $gui{menuAttachDVD});
             $item->signal_connect('activate' => \&storage_attach_removable, {IMedium => $pdvd, type => 'DVD'});
         }
 
-        $gui{menuAttachDVD}->append(Gtk3::SeparatorMenuItem->new()) if ($added);
+        $gui{menuAttachDVD}->append(Gtk3::SeparatorMenuItem->new());
     }
 
     foreach (sort { lc($$IMediumDVDRef{$a}) cmp lc($$IMediumDVDRef{$b}) } (keys %$IMediumDVDRef)) {
@@ -60,15 +57,13 @@ sub init_edit_storage {
     }
 
     if ($$vhost{floppy}) {
-        my $added;
 
         foreach my $pfloppy (@{$$vhost{floppy}}) {
-            $added = 1;
             my $item = gui_new_menu_item_no_mnemonic('<Server Drive> ' . IMedium_getLocation($pfloppy), 'fd_16px.png', $gui{menuAttachFloppy});
             $item->signal_connect('activate' => \&storage_attach_removable, {IMedium => $pfloppy, type => 'Floppy'});
         }
 
-        $gui{menuAttachFloppy}->append(Gtk3::SeparatorMenuItem->new()) if ($added);
+        $gui{menuAttachFloppy}->append(Gtk3::SeparatorMenuItem->new());
     }
 
     foreach (sort { lc($$IMediumFloppyRef{$a}) cmp lc($$IMediumFloppyRef{$b}) } (keys %$IMediumFloppyRef)) {
