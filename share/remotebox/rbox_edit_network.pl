@@ -55,7 +55,7 @@ sub init_edit_network {
 # Whether the adapter is enabled
 sub net_toggle {
     my ($widget) = @_;
-        if ($vmc{SessionType} eq 'WriteLock') {
+    if ($vmc{SessionType} eq 'WriteLock') {
         my $state = $widget->get_active();
         my $INetworkAdapter = net_callout();
         INetworkAdapter_setEnabled($INetworkAdapter, $state);
