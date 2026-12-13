@@ -19,7 +19,6 @@ sub init_edit_network {
     $gui{d}{Edit}{tbNetworkGenericprop}->set_text('');
     my $INetworkAdapter = IMachine_getNetworkAdapter($vmc{IMachine}, getsel_combo($gui{d}{Edit}{cboxNetwork}, 1));
     my $AttachType = INetworkAdapter_getAttachmentType($INetworkAdapter);
-    my @IHostNetworkInterface = IHost_getNetworkInterfaces($vmc{IHost});
     $gui{d}{Edit}{checkNetwork}->set_active(bl(INetworkAdapter_getEnabled($INetworkAdapter)));
     my $netenabled = $gui{d}{Edit}{checkNetwork}->get_active();
     $gui{d}{Edit}{gridNetwork}->set_sensitive($netenabled); # Ghost/Unghost other widgets based on net enabled
