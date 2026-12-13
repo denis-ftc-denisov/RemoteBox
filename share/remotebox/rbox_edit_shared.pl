@@ -43,7 +43,7 @@ sub show_dialog_shared {
             elsif (!$gui{d}{SharedFolders}{entryName}->get_text()) { show_err_msg('invalidname', 0, '(Folder Name)'); }
             else {
                 $gui{d}{SharedFolders}{dialog}->hide;
-                share_remove($widget, $gui{d}{Edit}{treeviewShared}) if ($widget ne $gui{d}{Edit}{buttonSharedAdd});
+                share_remove() if ($widget ne $gui{d}{Edit}{buttonSharedAdd});
 
                 if ($gui{d}{SharedFolders}{checkPermanent}->get_active()) {
                     IMachine_createSharedFolder($vmc{IMachine}, $gui{d}{SharedFolders}{entryName}->get_text(),
