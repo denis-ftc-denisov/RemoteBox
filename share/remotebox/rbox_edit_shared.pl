@@ -28,9 +28,9 @@ sub show_dialog_shared {
         my $sref = getsel_list_editshared();
         $gui{d}{SharedFolders}{entryPath}->set_text($$sref{Folder});
         $gui{d}{SharedFolders}{entryName}->set_text($$sref{Name});
-        ($$sref{Access} eq 'Read-Only') ? $gui{d}{SharedFolders}{checkReadOnly}->set_active(1) : $gui{d}{SharedFolders}{checkReadOnly}->set_active(0);
-        ($$sref{Mount} eq 'Yes') ? $gui{d}{SharedFolders}{checkAutoMount}->set_active(1) : $gui{d}{SharedFolders}{checkAutoMount}->set_active(0);
-        ($$sref{Permanent} eq 'Yes') ? $gui{d}{SharedFolders}{checkPermanent}->set_active(1) : $gui{d}{SharedFolders}{checkPermanent}->set_active(0);
+        $gui{d}{SharedFolders}{checkReadOnly}->set_active($$sref{Access} eq 'Read-Only');
+        $gui{d}{SharedFolders}{checkAutoMount}->set_active($$sref{Mount} eq 'Yes');
+        $gui{d}{SharedFolders}{checkPermanent}->set_active($$sref{Permanent} eq 'Yes');
     }
 
     do {
