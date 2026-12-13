@@ -122,16 +122,15 @@ sub storage_ctr_add {
 sub storage_attach_hd {
     my ($widget, $medium) = @_;
     my $storref = getsel_list_edit_storage();
-    my $attached = 0;
     my %address = get_free_deviceport($vmc{IMachine}, $$storref{IStorageController});
 
     if ($address{portnum} > -1) {
         IMachine_attachDevice($vmc{IMachine}, $$storref{ControllerName}, $address{portnum}, $address{devnum}, $$medium{type}, $$medium{IMedium});
-        $attached = 1
     }
-
-    # If medium wasn't attached, controller must be full
-    if (!$attached) { show_err_msg('ctrfull', 0); }
+    else {
+        # Controller must be full
+        show_err_msg('ctrfull', 0);
+    }
 
     IMachine_saveSettings($vmc{IMachine});
     addrow_msg_log("Settings explicitly saved for $vmc{Name} due to storage attachment.");
@@ -154,7 +153,6 @@ sub storage_menu_add_optical_disc {
 sub storage_attach_removable {
     my ($widget, $data) = @_;
     my $storref = getsel_list_edit_storage();
-    my $attached = 0;
 
     if (!$$storref{IsController}) { IMachine_mountMedium($vmc{IMachine}, $$storref{ControllerName}, $$storref{Port}, $$storref{Device}, $$data{IMedium}); }
     else {
@@ -162,11 +160,11 @@ sub storage_attach_removable {
 
         if ($address{portnum} > -1) {
             IMachine_attachDevice($vmc{IMachine}, $$storref{ControllerName}, $address{portnum}, $address{devnum}, $$data{type}, $$data{IMedium});
-            $attached = 1
         }
-
-        # If medium wasn't attached, controller must be full
-        if (!$attached) { show_err_msg('ctrfull', 0); }
+        else {
+            # Controller must be full
+            show_err_msg('ctrfull', 0);
+        }
     }
 
     IMachine_saveSettings($vmc{IMachine});
