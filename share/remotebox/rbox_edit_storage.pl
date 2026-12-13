@@ -85,19 +85,17 @@ sub init_edit_storage {
 sub storage_sens_create_hd {
     my $format = getsel_combo($gui{d}{CreateHD}{cboxFormat}, 1);
     $gui{d}{CreateHD}{radioDynamic}->set_active(1);
+    $gui{d}{CreateHD}{radioDynamic}->show();
 
     if ($format eq 'vmdk') {
-        $gui{d}{CreateHD}{radioDynamic}->show();
         $gui{d}{CreateHD}{radioFixed}->show();
         $gui{d}{CreateHD}{radioSplit}->show();
     }
     elsif ($format eq 'vdi' or $format eq 'vhd') {
-        $gui{d}{CreateHD}{radioDynamic}->show();
         $gui{d}{CreateHD}{radioFixed}->show();
         $gui{d}{CreateHD}{radioSplit}->hide();
     }
     else {
-        $gui{d}{CreateHD}{radioDynamic}->show();
         $gui{d}{CreateHD}{radioFixed}->hide();
         $gui{d}{CreateHD}{radioSplit}->hide();
     }
