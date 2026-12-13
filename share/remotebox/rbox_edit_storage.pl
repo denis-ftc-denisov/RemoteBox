@@ -265,16 +265,11 @@ sub storage_connected_port {
 
     unless ($newport == $$storref{Port} and $newdevice == $$storref{Device}) {
         my @IMediumAttachment = IMachine_getMediumAttachmentsOfController($vmc{IMachine}, $$storref{ControllerName});
-        my $free = 1;
-        foreach my $attach (@IMediumAttachment) {
-            if ($$attach{port} == $newport and $$attach{device} == $newdevice) {
-                $free = 0;
-                show_err_msg('existattach', 0);
-                last;
-            }
-        }
 
-        if ($free) {
+        if (grep { $_->{port} == $newport and $_->{device} == $newdevice } @IMediumAttachment) {
+            show_err_msg('existattach', 0);
+        }
+        else {
             # SATA, SAS, NVMe, VirtioSCSI support changing the port counts
             if ($$storref{Bus} eq 'SATA' or $$storref{Bus} eq 'SAS' or $$storref{Bus} eq 'PCIe' or $$storref{Bus} eq 'VirtioSCSI') {
                 if (IStorageController_getPortCount($$storref{IStorageController}) < ($newport + 1)) {
