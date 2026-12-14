@@ -58,7 +58,7 @@ sub init_edit_sys_mother {
     }
 
     # Returns hash keys sorted by value (ie boot order). Disabled devices appear at end
-    foreach my $dev (sort {$bootorder{$a} cmp $bootorder{$b}} keys %bootorder) {
+    foreach my $dev (sort {$bootorder{$a} <=> $bootorder{$b}} keys %bootorder) {
         if ($bootorder{$dev} == $$vhost{maxbootpos} + 1) {
             my $iter = $gui{d}{Edit}{lstoreSysBoot}->append();
             $gui{d}{Edit}{lstoreSysBoot}->set($iter, [0, 1, 2, 3], [0, $dev, $gui{pb}{$dev}, $devdesc{$dev}]);
