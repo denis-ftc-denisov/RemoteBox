@@ -98,8 +98,8 @@ sub io_par_num {
         }
 
         if ($portnum ne 'Custom') {
-            io_par_irq($gui{d}{Edit}{entryIOParallelirq}, 0);
-            io_par_port($gui{d}{Edit}{entryIOParallelio}, 0);
+            io_par_irq();
+            io_par_port();
             $gui{d}{Edit}{entryIOParallelirq}->set_sensitive(0);
             $gui{d}{Edit}{entryIOParallelio}->set_sensitive(0);
         }
