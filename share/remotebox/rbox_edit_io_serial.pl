@@ -31,7 +31,6 @@ sub init_edit_io_serial {
 
     $gui{d}{Edit}{checkIOSerialpipe}->set_active(bl(ISerialPort_getServer($ISerialPort))); # Setting the pipe MUST come before setting the mode
     combobox_set_active_text($gui{d}{Edit}{cboxIOSerialmode}, $mode, 0);
-    $gui{d}{Edit}{checkIOSerialpipe}->set_active(bl(ISerialPort_getServer($ISerialPort)));
     combobox_set_active_text($gui{d}{Edit}{cboxIOSerialuart}, ISerialPort_getUartType($ISerialPort), 1);
     set_pointer($gui{d}{Edit}{dialog});
 }
