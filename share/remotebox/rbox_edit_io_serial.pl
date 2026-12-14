@@ -208,11 +208,8 @@ sub io_ser_uart {
 # Gets the current working serial port number
 sub io_ser_callout {
     my $port = getsel_combo($gui{d}{Edit}{cboxIOSerial}, 1);
-
-    if ($vmc{SessionType} eq 'WriteLock') {
-        my $ISerialPort = IMachine_getSerialPort($vmc{IMachine}, $port);
-        return $ISerialPort, $port;
-    }
+    my $ISerialPort = IMachine_getSerialPort($vmc{IMachine}, $port);
+    return $ISerialPort, $port;
 }
 
 1;
