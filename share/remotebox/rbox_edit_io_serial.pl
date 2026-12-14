@@ -91,7 +91,7 @@ sub io_ser_path_generate {
         my $mode = getsel_combo($gui{d}{Edit}{cboxIOSerialmode}, 0);
 
         if ($mode eq 'RawFile') {
-            $$vhost{os} =~ m/^WINDOWS/i ? $gui{d}{Edit}{entryIOSerialpath}->set_text("\%temp\%\\raw-$vmc{Name}-ser" . ($port + 1))
+            $$vhost{os} =~ m/^WINDOWS/i ? $gui{d}{Edit}{entryIOSerialpath}->set_text("C:\\windows\temp\\raw-$vmc{Name}-ser" . ($port + 1))
                                         : $gui{d}{Edit}{entryIOSerialpath}->set_text("/tmp/raw-$vmc{Name}-ser" . ($port + 1));
         }
         elsif ($mode eq 'HostPipe') {
