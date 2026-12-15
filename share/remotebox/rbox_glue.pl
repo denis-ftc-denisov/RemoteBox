@@ -95,7 +95,7 @@ our (%gui, $sharedir);
 
                 $osfam{$$type{familyId}} = {};
                 $osfam{$$type{familyId}}{verids} = ();
-                $osfam{$$type{familyId}}{icon} = Gtk3::Gdk::Pixbuf->new_from_file("$sharedir/icons/os/$$type{familyId}.png");
+                $osfam{$$type{familyId}}{icon} = load_os_icon($$type{familyId}) // $gui{pb}{OtherOS};
             }
 
             $osfam{$$type{familyId}}{description} = $$type{familyDescription};
@@ -137,10 +137,26 @@ our (%gui, $sharedir);
             $osver{$$type{id}}{recommendedWDDMGraphics} = $$type{recommendedWDDMGraphics};
             $osver{$$type{id}}{recommendedAudioCodec} = $$type{recommendedAudioCodec};
 
-            if (-e "$sharedir/icons/os/$$type{id}.png") { $osver{$$type{id}}{icon} = Gtk3::Gdk::Pixbuf->new_from_file("$sharedir/icons/os/$$type{id}.png"); }
-            elsif ($$type{id} =~ m/_64$/) { $osver{$$type{id}}{icon} = $gui{pb}{OtherOS64}; }
-            else { $osver{$$type{id}}{icon} = $gui{pb}{OtherOS}; }
+            $osver{$$type{id}}{icon} = load_os_icon($$type{id}) // (($$type{id} =~ m/_64$/) ? $gui{pb}{OtherOS64} : $gui{pb}{OtherOS});
         }
+    }
+
+    # Load an OS icon, returning undef if it doesn't exist or can't be loaded. Some
+    # icons are symlinks, which git checks out as plain text files containing the
+    # target name when symlinks are unsupported (eg Windows), so follow those too.
+    sub load_os_icon {
+        my ($name) = @_;
+        my $file = "$sharedir/icons/os/$name.png";
+        return undef if (!-e $file);
+
+        if (-s $file < 256 and open(my $fh, '<', $file)) {
+            my $target = <$fh>;
+            close($fh);
+            $file = "$sharedir/icons/os/$1" if (defined($target) and $target =~ m/^([\w.-]+\.png)$/);
+        }
+
+        my $pb = eval { Gtk3::Gdk::Pixbuf->new_from_file($file) };
+        return $pb;
     }
 }
 
